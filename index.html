@@ -1,0 +1,1032 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From one Rapido ride to a product proposal | Dinesh Sundrani</title>
+<meta name="description" content="An independent PM case study by Dinesh Sundrani: how one Rapido ride led, through 13 product frameworks, to Focus Ride, a fix for Captains distracted by other apps' ride requests.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --yellow:#F9C933; --yellow-soft:#FDF1C7; --ink:#1B1B1B; --ink-2:#4A4A4A;
+  --paper:#FFFFFF; --wash:#F6F5F1; --rule:#DEDCD4; --road:#2E2E2E;
+  --green:#1F7A45; --red:#B3261E;
+  --sans:"Archivo",system-ui,sans-serif; --serif:"Source Serif 4",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--serif)}
+a{color:var(--ink);text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:hover{text-decoration-color:var(--yellow)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+h1,h2,h3,h4{font-family:var(--sans);line-height:1.12;margin:0}
+h2{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:800;letter-spacing:-.02em;margin-bottom:.6rem}
+h3{font-size:1.35rem;font-weight:700;letter-spacing:-.01em}
+p{margin:0 0 1rem}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.col{max-width:720px}
+.lead{font-size:1.2rem;color:var(--ink-2)}
+section{padding:88px 0;border-top:1px solid var(--rule)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:10;background:var(--ink);color:#fff}
+.nav .wrap{display:flex;align-items:center;gap:20px;min-height:56px;overflow-x:auto}
+.nav .me{font:700 15px var(--sans);white-space:nowrap;color:#fff;text-decoration:none;display:flex;align-items:center;gap:8px}
+.nav .me i{width:12px;height:12px;border-radius:50%;background:var(--yellow);display:inline-block}
+.nav ul{list-style:none;display:flex;gap:18px;margin:0 0 0 auto;padding:0}
+.nav ul a{font:500 14px var(--sans);color:#fff;text-decoration:none;white-space:nowrap;padding:6px 0;display:inline-block}
+.nav ul a:hover{color:var(--yellow)}
+.nav :focus-visible{outline-color:var(--yellow)}
+
+/* hero */
+.hero{background:var(--yellow);padding:72px 0 0;border:0}
+.hero .note{font:500 13px var(--sans);display:inline-block;background:var(--ink);color:#fff;padding:5px 10px;border-radius:6px;margin-bottom:24px}
+.hero h1{font-size:clamp(2.6rem,7vw,5.4rem);font-weight:800;letter-spacing:-.035em;max-width:13ch}
+.hero .sub{font-size:1.25rem;max-width:44rem;margin:24px 0 8px}
+.hero .by{font:600 15px var(--sans);margin-bottom:28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{font:700 15px var(--sans);text-decoration:none;padding:13px 20px;border-radius:10px;border:2px solid var(--ink);display:inline-block}
+.btn.solid{background:var(--ink);color:#fff}
+.btn.solid:hover{background:#000;color:var(--yellow)}
+.btn.line{background:transparent}
+.btn.line:hover{background:var(--ink);color:#fff}
+
+/* hero road */
+.road-wrap{margin-top:56px;overflow-x:auto}
+.hero-road{position:relative;list-style:none;margin:0;padding:22px 24px;background:var(--road);display:flex;justify-content:space-between;min-width:640px}
+.hero-road::before{content:"";position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;background:repeating-linear-gradient(90deg,var(--yellow) 0 26px,transparent 26px 46px)}
+.hero-road li{position:relative}
+.hero-road a{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--ink);font:800 14px var(--sans);text-decoration:none;border:3px solid var(--road)}
+.hero-road a.turn{background:var(--yellow)}
+.hero-road a:hover{transform:scale(1.12)}
+@media (prefers-reduced-motion:reduce){.hero-road a:hover{transform:none}}
+.road-key{background:var(--road);color:#fff;font:500 13px var(--sans);padding:0 24px 16px;min-width:640px;display:flex;gap:22px;flex-wrap:wrap}
+.road-key span{display:inline-flex;align-items:center;gap:8px}
+.road-key b{width:14px;height:14px;border-radius:50%;display:inline-block;background:#fff}
+.road-key b.t{background:var(--yellow)}
+
+/* thinking path */
+.path{list-style:none;margin:48px 0 0;padding:0;position:relative}
+.path::before{content:"";position:absolute;left:17px;top:0;bottom:0;width:14px;background:var(--road)}
+.path::after{content:"";position:absolute;left:23px;top:0;bottom:0;width:2px;background:repeating-linear-gradient(180deg,var(--yellow) 0 18px,transparent 18px 32px)}
+.stop{position:relative;padding:0 0 48px 76px}
+.stop .num{position:absolute;left:4px;top:-2px;z-index:1;width:40px;height:40px;border-radius:50%;background:#fff;border:3px solid var(--road);display:grid;place-items:center;font:800 15px var(--sans)}
+.stop.turn .num{background:var(--yellow)}
+.stop h3{margin-bottom:8px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tag{font:600 13px var(--sans);padding:4px 10px;border-radius:999px;border:1.5px solid var(--ink)}
+.tag.changed{background:var(--yellow);border-color:var(--yellow)}
+.stop dl{margin:0;max-width:720px;display:grid;grid-template-columns:118px 1fr;gap:6px 18px}
+.stop dt{font:700 14px var(--sans);padding-top:3px;color:var(--ink-2)}
+.stop dd{margin:0}
+.stop dd.dec{font-weight:600}
+@media (max-width:560px){.stop dl{grid-template-columns:1fr}.stop dt{padding-top:6px}.stop{padding-left:60px}.path::before{left:9px;width:10px}.path::after{left:13px}.stop .num{left:-2px;width:34px;height:34px;font-size:13px}}
+
+/* solution strip */
+.trip{display:grid;grid-template-columns:1fr 2.2fr 1.4fr 1fr;margin-top:40px}
+.leg{padding:0 16px 0 0}
+.leg .bar{height:14px;background:var(--road);position:relative;margin-bottom:18px}
+.leg .bar::after{content:"";position:absolute;left:0;right:0;top:-8px;height:6px}
+.leg.go .bar::after{background:var(--green)}
+.leg.mv .bar::after{background:var(--red)}
+.leg .st{font:700 13px var(--sans);display:inline-flex;align-items:center;gap:6px;margin-bottom:6px}
+.leg.go .st{color:var(--green)} .leg.mv .st{color:var(--red)}
+.leg .st i{width:10px;height:10px;display:inline-block;background:currentColor;border-radius:2px}
+.leg h4{font-size:1.05rem;margin-bottom:6px}
+.leg p{font-size:.97rem}
+@media (max-width:820px){.trip{grid-template-columns:1fr}.leg{padding:0 0 18px}}
+.why{background:var(--yellow-soft);border-radius:14px;padding:22px 24px;margin-top:28px;max-width:760px}
+.why p:last-child{margin:0}
+
+/* wireframes */
+.screens{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:40px 24px;margin-top:40px}
+figure{margin:0}
+.phone{width:240px;height:492px;margin:0 auto;border:2px solid var(--ink);border-radius:30px;padding:8px;background:#fff}
+.scr{position:relative;height:100%;border-radius:22px;overflow:hidden;background:#ECECE8;font-family:var(--sans);color:var(--ink)}
+.map{position:absolute;inset:0;background-color:#ECECE8;background-image:linear-gradient(#D9D8D2 1px,transparent 1px),linear-gradient(90deg,#D9D8D2 1px,transparent 1px);background-size:26px 26px}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:2px solid var(--ink);border-radius:18px 18px 0 0;padding:14px 14px 16px}
+.sheet h4{font-size:16px;margin-bottom:6px}
+.sheet p{font:13px/1.4 var(--sans);margin:0 0 8px;color:var(--ink-2)}
+.wb{display:block;height:40px;border:2px solid var(--ink);border-radius:10px;font:700 13px/36px var(--sans);text-align:center;margin-top:8px;background:#fff}
+.wb.y{background:var(--yellow)}
+.small{font:500 11px var(--sans);color:var(--ink-2);display:flex;align-items:center;gap:6px;margin-top:8px}
+.topbar{position:absolute;top:0;left:0;right:0;background:var(--ink);color:#fff;padding:14px 12px;font:700 15px var(--sans);display:flex;gap:10px;align-items:center}
+.pill{position:absolute;right:10px;font:700 11px var(--sans);padding:4px 9px;border-radius:999px;background:#fff;color:var(--green);border:1.5px solid var(--green)}
+.banner{position:absolute;top:10px;left:10px;right:10px;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:8px 10px;font:600 12px/1.35 var(--sans)}
+.banner span{display:block;font-weight:500;color:var(--ink-2)}
+.hold{position:absolute;bottom:46px;left:50%;transform:translateX(-50%);width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--green) 0 62%,#D9D8D2 0);display:grid;place-items:center}
+.hold b{width:100px;height:100px;border-radius:50%;background:var(--yellow);border:2px solid var(--ink);display:grid;place-items:center;font:800 14px/1.15 var(--sans);text-align:center}
+.cap{position:absolute;bottom:14px;left:0;right:0;text-align:center;font:600 11px var(--sans);color:var(--ink-2)}
+.done{position:absolute;top:0;left:0;right:0;background:#fff;border-bottom:2px solid var(--ink);padding:18px 14px}
+.done h4{font-size:17px}
+.done p{font:13px var(--sans);margin:6px 0 0;color:var(--ink-2)}
+.card{position:absolute;left:12px;right:12px;bottom:16px;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:12px}
+.card h4{font-size:14px}
+.rider{position:absolute;inset:0;background:#fff;padding:14px}
+.rider .drv{border:2px solid var(--ink);border-radius:14px;padding:12px;display:flex;gap:10px;align-items:center}
+.rider .av{width:40px;height:40px;border-radius:50%;background:#D9D8D2;flex:none}
+.rider .badge{margin-top:10px;background:var(--yellow-soft);border:1.5px solid var(--ink);border-radius:10px;padding:8px 10px;font:600 12px/1.35 var(--sans)}
+.rider .rate{margin-top:18px;border-top:2px solid var(--rule);padding-top:14px}
+.rider .stars{font:800 22px var(--sans);letter-spacing:4px;margin:6px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:600 11px var(--sans);border:1.5px solid var(--ink-2);border-radius:999px;padding:4px 9px;color:var(--ink-2)}
+.chip.on{border-color:var(--red);color:var(--red)}
+figcaption{max-width:260px;margin:16px auto 0;font-size:.95rem}
+.state{font:700 13px var(--sans);display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.state.go{color:var(--green)} .state.mv{color:var(--red)} .state.rd{color:var(--ink-2)}
+.state i{width:10px;height:10px;border-radius:2px;background:currentColor;display:inline-block}
+figcaption strong{font-family:var(--sans)}
+
+/* prd */
+.prd h3{margin:48px 0 12px}
+.table-wrap{overflow-x:auto;border:1px solid var(--rule);border-radius:12px;background:#fff}
+table{border-collapse:collapse;width:100%;font:15px/1.45 var(--sans);min-width:640px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:700;background:var(--wash)}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.pick td{background:var(--yellow-soft);font-weight:700}
+.fine{font-size:.92rem;color:var(--ink-2);margin-top:10px}
+ul.clean,ol.clean{padding-left:1.2rem;margin:0 0 1rem}
+ul.clean li,ol.clean li{margin-bottom:.5rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+.box{border:2px solid var(--ink);border-radius:14px;padding:20px 22px}
+.box h4{font-size:1.05rem;margin-bottom:10px}
+.ns{background:var(--ink);color:#fff;border-radius:14px;padding:24px;margin-bottom:8px}
+.ns h4{color:var(--yellow);font-size:1.4rem;margin-bottom:8px}
+.ns p{margin:0}
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media (max-width:820px){.rules{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.rules{grid-template-columns:1fr}}
+.rule{border-top:6px solid var(--ink);padding-top:10px}
+.rule.ship{border-color:var(--green)} .rule.kill{border-color:var(--red)} .rule.it{border-color:var(--yellow)}
+.rule h4{font-size:1rem;margin-bottom:4px}
+.rule p{font-size:.95rem;margin:0}
+.honest{background:var(--wash);border-radius:14px;padding:22px 24px;margin-top:40px}
+.honest p:last-child{margin:0}
+
+/* resume */
+.resume{background:var(--ink);color:#fff;border:0}
+.resume a{color:#fff}
+.resume h2{color:var(--yellow)}
+.resume .lead{color:#E9E9E4}
+.exp{list-style:none;counter-reset:e;padding:0;margin:28px 0 32px;display:grid;gap:18px;max-width:760px}
+.exp li{counter-increment:e;display:grid;grid-template-columns:40px 1fr;gap:12px}
+.exp li::before{content:counter(e);font:800 15px var(--sans);width:32px;height:32px;border-radius:50%;background:var(--yellow);color:var(--ink);display:grid;place-items:center}
+.exp strong{font-family:var(--sans)}
+.resume .btn{border-color:var(--yellow)}
+.resume .btn.solid{background:var(--yellow);color:var(--ink)}
+.resume .btn.solid:hover{background:#fff}
+.resume .btn.line{color:#fff}
+.resume .btn.line:hover{background:var(--yellow);color:var(--ink)}
+.resume :focus-visible{outline-color:var(--yellow)}
+.ask{margin-top:32px;font-size:1.15rem;max-width:44rem}
+
+.sources ol{padding-left:1.3rem;max-width:860px}
+.sources li{margin-bottom:.6rem;font-size:.97rem}
+footer{background:var(--yellow);padding:28px 0;font:500 14px/1.5 var(--sans)}
+
+/* glance calculator */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:40px;margin-top:36px;align-items:start}
+@media (max-width:860px){.calc{grid-template-columns:1fr}}
+.ctl{border:0;margin:0 0 22px;padding:0}
+.ctl legend,.ctl label.l{font:700 15px var(--sans);display:block;margin-bottom:8px;padding:0}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label{font:600 14px var(--sans);border:2px solid var(--ink);border-radius:10px;padding:10px 14px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
+.seg input:checked+label{background:var(--ink);color:#fff}
+.seg input:focus-visible+label{outline:3px solid var(--ink);outline-offset:3px}
+.range{display:flex;align-items:center;gap:14px}
+.range input{flex:1;accent-color:var(--ink);height:28px}
+.range output{font:800 18px var(--sans);min-width:72px;text-align:right;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+@media (max-width:520px){.res{grid-template-columns:1fr}}
+.res div{border-top:6px solid var(--ink);padding-top:10px}
+.res div.hot{border-color:var(--red)}
+.res b{display:block;font:800 clamp(1.8rem,4vw,2.4rem)/1.05 var(--sans);font-variant-numeric:tabular-nums}
+.res span{font:500 14px var(--sans);color:var(--ink-2)}
+.groad{position:relative;height:120px;background:var(--road);border-radius:14px;overflow:hidden}
+.groad::before{content:"";position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;background:repeating-linear-gradient(90deg,var(--yellow) 0 24px,transparent 24px 42px)}
+.gzone{position:absolute;top:0;bottom:0;background:rgba(179,38,30,.55);border-left:3px solid #fff;border-right:3px solid #fff}
+.gzone span{position:absolute;left:6px;top:6px;font:700 12px var(--sans);color:#fff;white-space:nowrap}
+.gveh{position:absolute;top:50%;width:46px;height:30px;margin-top:-15px;background:var(--yellow);border:3px solid var(--ink);border-radius:8px 14px 8px 8px}
+.gveh::after{content:"";position:absolute;right:6px;top:5px;width:10px;height:10px;border-radius:2px;background:var(--ink)}
+.gscale{display:flex;justify-content:space-between;font:500 12px var(--sans);color:var(--ink-2);margin-top:6px}
+.geyes{font:700 14px var(--sans);margin-top:12px;min-height:22px}
+.geyes.on{color:var(--red)}
+.method{font-size:.92rem;color:var(--ink-2);margin-top:18px;max-width:760px}
+
+/* prototype */
+.proto{display:grid;grid-template-columns:auto minmax(0,1fr);gap:48px;align-items:start;margin-top:36px}
+@media (max-width:860px){.proto{grid-template-columns:1fr}}
+.pphone{width:300px;height:600px;border:2px solid var(--ink);border-radius:36px;padding:9px;background:#fff;margin:0 auto}
+.pscr{position:relative;height:100%;border-radius:27px;overflow:hidden;background:#ECECE8;font-family:var(--sans);color:var(--ink)}
+.pscr .map{position:absolute;inset:0}
+.proute{position:absolute;left:50%;top:70px;bottom:40px;width:6px;margin-left:-3px;background:var(--ink);border-radius:3px}
+.pdot{position:absolute;left:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--yellow);border:3px solid var(--ink);z-index:1}
+.pflag{position:absolute;left:50%;top:62px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--green)}
+.pbar{position:absolute;top:0;left:0;right:0;background:var(--ink);color:#fff;padding:12px 14px;font:700 15px var(--sans);display:flex;justify-content:space-between;align-items:center;z-index:2}
+.pbar small{font:600 12px var(--sans);color:var(--yellow)}
+.pchip{position:absolute;right:12px;top:56px;z-index:2;font:700 11px var(--sans);padding:4px 9px;border-radius:999px;background:#fff;color:var(--green);border:1.5px solid var(--green)}
+.psheet{position:absolute;left:0;right:0;bottom:0;z-index:3;background:#fff;border-top:2px solid var(--ink);border-radius:20px 20px 0 0;padding:16px}
+.psheet h4{font-size:17px;margin-bottom:6px}
+.psheet p{font:14px/1.4 var(--sans);color:var(--ink-2);margin:0 0 6px}
+.pb{display:block;width:100%;min-height:44px;margin-top:8px;border:2px solid var(--ink);border-radius:12px;background:#fff;font:700 14px var(--sans);color:var(--ink);cursor:pointer}
+.pb.y{background:var(--yellow)}
+.pb.k{background:var(--ink);color:#fff}
+.pb[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.pb:disabled{opacity:.45;cursor:not-allowed}
+.prow{display:flex;gap:8px}
+.prow .pb{flex:1}
+.ppop{position:absolute;left:10px;right:10px;top:26%;bottom:10px;z-index:4;background:#fff;border:3px solid var(--red);border-radius:18px;padding:16px;display:flex;flex-direction:column;animation:ring .6s ease-in-out infinite alternate}
+@keyframes ring{from{box-shadow:0 0 0 0 rgba(179,38,30,.0)}to{box-shadow:0 0 0 10px rgba(179,38,30,.35)}}
+@media (prefers-reduced-motion:reduce){.ppop{animation:none}}
+.ppop .app{font:800 20px var(--sans)}
+.ppop .beep{font:700 13px var(--sans);color:var(--red);margin:4px 0 10px}
+.ppop p{font:14px/1.4 var(--sans);margin:0 0 auto;color:var(--ink-2)}
+.ptimer{height:6px;background:#E2E1DB;border-radius:3px;overflow:hidden;margin:12px 0 4px}
+.ptimer i{display:block;height:100%;background:var(--red);width:100%}
+.pban{position:absolute;top:56px;left:10px;right:10px;z-index:3;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:8px 10px;font:600 13px/1.35 var(--sans)}
+.pban span{display:block;font-weight:500;color:var(--ink-2)}
+.phold{display:grid;place-items:center;margin:6px auto 4px;width:112px;height:112px;border-radius:50%;border:0;padding:0;cursor:pointer;background:conic-gradient(var(--green) calc(var(--p,0)*1%),#D9D8D2 0)}
+.phold b{width:94px;height:94px;border-radius:50%;background:var(--yellow);border:2px solid var(--ink);display:grid;place-items:center;font:800 14px/1.15 var(--sans);color:var(--ink)}
+.phint{font:600 12px var(--sans);text-align:center;color:var(--ink-2);min-height:18px;margin:0}
+.pstate{position:absolute;left:12px;bottom:12px;z-index:2;font:700 12px var(--sans);padding:5px 10px;border-radius:999px;background:#fff;border:1.5px solid currentColor}
+.pstate.go{color:var(--green)} .pstate.mv{color:var(--red)}
+.pctl .seg{margin-bottom:18px}
+.pctl .btns{margin-bottom:24px}
+.pctl button.btn{cursor:pointer;font-family:var(--sans)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0}
+@media (max-width:520px){.stats{grid-template-columns:1fr}}
+.stats div{border-top:6px solid var(--ink);padding-top:10px}
+.stats dt{font:500 14px var(--sans);color:var(--ink-2)}
+.stats dd{margin:0;font:800 2rem/1.1 var(--sans);font-variant-numeric:tabular-nums}
+.plog{margin-top:20px;font-size:.97rem;min-height:3em}
+.compare{margin-top:18px;border:2px solid var(--ink);border-radius:14px;padding:16px 18px;display:none}
+.compare.show{display:block}
+.compare table{min-width:0}
+footer p{margin:0 0 4px;max-width:820px}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Sections">
+  <div class="wrap">
+    <a class="me" href="#top"><i aria-hidden="true"></i>Dinesh Sundrani</a>
+    <ul>
+      <li><a href="#glance">Glance cost</a></li>
+      <li><a href="#path">Thinking path</a></li>
+      <li><a href="#solution">Solution</a></li>
+      <li><a href="#prototype">Prototype</a></li>
+      <li><a href="#screens">Screens</a></li>
+      <li><a href="#prd">PRD</a></li>
+      <li><a href="#resume">Resume</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="note">Independent PM case study. Not affiliated with Rapido.</span>
+    <h1>From one Rapido ride to a product proposal</h1>
+    <p class="sub">On 20 Dec 2026 my Rapido Captain kept tapping away Uber and Ola requests while driving. This is how I took that moment through 12 stops of product thinking to a fix Rapido can ship on its own.</p>
+    <p class="by">Dinesh Sundrani, MS Entrepreneurship, IIT Madras</p>
+    <div class="btns">
+      <a class="btn solid" href="#path">Read the thinking path</a>
+      <a class="btn line" href="#solution">Jump to the solution</a>
+    </div>
+  </div>
+  <div class="road-wrap">
+    <ol class="hero-road" aria-label="The 12 stops of the thinking path">
+      <li><a href="#stop-1" aria-label="Stop 1: Observe">1</a></li>
+      <li><a href="#stop-2" aria-label="Stop 2: Frame it as an incident">2</a></li>
+      <li><a href="#stop-3" class="turn" aria-label="Stop 3: Sharpen the root cause, thinking changed">3</a></li>
+      <li><a href="#stop-4" aria-label="Stop 4: Understand the people">4</a></li>
+      <li><a href="#stop-5" aria-label="Stop 5: Reframe as questions">5</a></li>
+      <li><a href="#stop-6" aria-label="Stop 6: Go wide">6</a></li>
+      <li><a href="#stop-7" aria-label="Stop 7: Look outside">7</a></li>
+      <li><a href="#stop-8" aria-label="Stop 8: Synthesise the evidence">8</a></li>
+      <li><a href="#stop-9" class="turn" aria-label="Stop 9: Second field insight, thinking changed">9</a></li>
+      <li><a href="#stop-10" aria-label="Stop 10: Prioritise">10</a></li>
+      <li><a href="#stop-11" class="turn" aria-label="Stop 11: Kill my own ideas, thinking changed">11</a></li>
+      <li><a href="#stop-12" aria-label="Stop 12: Define success">12</a></li>
+    </ol>
+    <div class="road-key" aria-hidden="true">
+      <span><b></b>A framework stop</span>
+      <span><b class="t"></b>Where my thinking changed</span>
+    </div>
+  </div>
+</header>
+
+<section id="glance">
+  <div class="wrap">
+    <div class="col">
+      <h2>What one glance costs</h2>
+      <p class="lead">Every alert the Captain clears is a stretch of road he drives without looking. Change the numbers to see how far that adds up.</p>
+    </div>
+    <div class="calc">
+      <form id="calcForm" onsubmit="return false">
+        <fieldset class="ctl">
+          <legend>Vehicle and typical city speed</legend>
+          <div class="seg">
+            <input type="radio" name="veh" id="vBike" value="40"><label for="vBike">Bike taxi, 40 km/h</label>
+            <input type="radio" name="veh" id="vAuto" value="30" checked><label for="vAuto">Auto, 30 km/h</label>
+            <input type="radio" name="veh" id="vCab" value="45"><label for="vCab">Cab, 45 km/h</label>
+          </div>
+        </fieldset>
+        <div class="ctl">
+          <label class="l" for="gSec">Eyes off the road per alert</label>
+          <div class="range"><input type="range" id="gSec" min="1" max="5" step="0.5" value="2"><output for="gSec" id="gSecOut">2 s</output></div>
+        </div>
+        <div class="ctl">
+          <label class="l" for="gAlerts">Alerts cleared per trip</label>
+          <div class="range"><input type="range" id="gAlerts" min="1" max="10" step="1" value="4"><output for="gAlerts" id="gAlertsOut">4</output></div>
+        </div>
+        <div class="ctl">
+          <label class="l" for="gTrips">Trips per day</label>
+          <div class="range"><input type="range" id="gTrips" min="4" max="25" step="1" value="12"><output for="gTrips" id="gTripsOut">12</output></div>
+        </div>
+      </form>
+      <div>
+        <div class="res" aria-live="polite">
+          <div class="hot"><b id="rGlance">17 m</b><span>driven blind per alert</span></div>
+          <div><b id="rTrip">67 m</b><span>per trip</span></div>
+          <div><b id="rDay">0.8 km</b><span>per Captain, per day</span></div>
+        </div>
+        <div class="groad" role="img" id="gRoadImg" aria-label="A vehicle drives a 60-metre stretch of road; the red zone is the distance covered while the Captain looks at his phone.">
+          <div class="gzone" id="gZone"><span id="gZoneLbl">Eyes on phone</span></div>
+          <div class="gveh" id="gVeh" aria-hidden="true"></div>
+        </div>
+        <div class="gscale" aria-hidden="true"><span>0 m</span><span>15 m</span><span>30 m</span><span>45 m</span><span>60 m</span></div>
+        <p class="geyes" id="gEyes" aria-hidden="true">Eyes on the road</p>
+      </div>
+    </div>
+    <p class="method">How it's calculated: distance per alert = speed in km/h ÷ 3.6 × seconds looking away. At 30 km/h a vehicle covers 8.3 metres every second, so a 2-second glance is about 17 metres driven blind. Why 2 seconds matters: in NHTSA's 100-Car naturalistic driving study, glances away from the road totalling more than 2 seconds at least doubled near-crash and crash risk (<a href="https://www.nhtsa.gov/document/810594driverinattentionnearcrashcrashriskpdf">NHTSA, 2006</a>). Default alert count is deliberately conservative: one rider counted 8 dismissals in a single 20-minute ride (<a href="https://medium.com/design-bootcamp/your-uber-driver-isnt-distracted-the-app-is-distracting-him-7fe3e5170cbb">Medium</a>). Speeds are typical city speeds I assumed, not measured data.</p>
+  </div>
+</section>
+
+<section id="path">
+  <div class="wrap">
+    <div class="col">
+      <h2>The thinking path</h2>
+      <p class="lead">Twelve stops, in the order I took them. Each names the framework I used, what I found and what I decided. Three of them changed my answer.</p>
+    </div>
+    <ol class="path">
+      <li class="stop" id="stop-1">
+        <span class="num" aria-hidden="true">1</span>
+        <h3>Observe</h3>
+        <div class="tags"><span class="tag">Field observation</span></div>
+        <dl><dt>What I did</dt><dd>Watched my Rapido Captain handle Uber and Ola request alerts while he drove me.</dd>
+        <dt>What I learned</dt><dd>Other apps kept sending requests during a live Rapido trip. The alerts were loud and covered his map.</dd>
+        <dt>Decision</dt><dd class="dec">Treat it as a safety problem worth a full product investigation.</dd></dl>
+      </li>
+      <li class="stop" id="stop-2">
+        <span class="num" aria-hidden="true">2</span>
+        <h3>Frame it as an incident</h3>
+        <div class="tags"><span class="tag">Blameless postmortem</span><span class="tag">5 Whys</span></div>
+        <dl><dt>What I did</dt><dd>Asked "why" five times without blaming the Captain.</dd>
+        <dt>What I learned</dt><dd>Requests expire in seconds and idle time is unpaid. On zero-commission daily passes every extra trip is pure profit, so drivers chain trips across apps. Every platform designs for driver utilisation; none owns his attention during a trip.</dd>
+        <dt>Decision</dt><dd class="dec">Severity: SEV2-equivalent. Low harm per event, very high frequency.</dd></dl>
+      </li>
+      <li class="stop turn" id="stop-3">
+        <span class="num" aria-hidden="true">3</span>
+        <h3>Sharpen the root cause</h3>
+        <div class="tags"><span class="tag">Root-cause reframing</span><span class="tag changed">Thinking changed</span></div>
+        <dl><dt>What I did</dt><dd>Asked who knows what during the trip.</dd>
+        <dt>What I learned</dt><dd>Uber and Ola don't know he is on a Rapido trip, so they treat him as free. It is an information gap, and it hurts every platform through wasted dispatches and cancellations, not only the rider.</dd>
+        <dt>Decision</dt><dd class="dec">Look for fixes that close the gap without banning other apps.</dd></dl>
+      </li>
+      <li class="stop" id="stop-4">
+        <span class="num" aria-hidden="true">4</span>
+        <h3>Understand the people</h3>
+        <div class="tags"><span class="tag">Jobs to be Done</span><span class="tag">Stakeholder map</span></div>
+        <dl><dt>What I did</dt><dd>Mapped the Captain, rider, Rapido, other road users and state regulators.</dd>
+        <dt>What I learned</dt><dd>The Captain's real job is "never sit idle", not "check apps". The rider sees the risk but has no way to act on it.</dd>
+        <dt>Decision</dt><dd class="dec">Meet the Captain's job instead of fighting it.</dd></dl>
+      </li>
+      <li class="stop" id="stop-5">
+        <span class="num" aria-hidden="true">5</span>
+        <h3>Reframe as questions</h3>
+        <div class="tags"><span class="tag">Problem statement</span><span class="tag">How Might We</span></div>
+        <dl><dt>What I did</dt><dd>Wrote six How Might We questions, such as "How might we make touching the phone while moving pointless, without cutting earnings?"</dd>
+        <dt>What I learned</dt><dd>The strongest questions were about timing and certainty, not restriction.</dd>
+        <dt>Decision</dt><dd class="dec">Generate options across product, incentives, hardware and policy.</dd></dl>
+      </li>
+      <li class="stop" id="stop-6">
+        <span class="num" aria-hidden="true">6</span>
+        <h3>Go wide</h3>
+        <div class="tags"><span class="tag">Brainstorming</span><span class="tag">Inversion</span><span class="tag">SCAMPER</span></div>
+        <dl><dt>What I did</dt><dd>Generated 10 options, including the opposite of the obvious: send no requests at all during a trip.</dd>
+        <dt>What I learned</dt><dd>Two options break hard constraints. Forcing one app per shift goes against drivers' freedom to work with several aggregators and would push supply away. Muting other apps is invasive and a Play Store risk.</dd>
+        <dt>Decision</dt><dd class="dec">Rejected both openly and kept eight.</dd></dl>
+      </li>
+      <li class="stop" id="stop-7">
+        <span class="num" aria-hidden="true">7</span>
+        <h3>Look outside</h3>
+        <div class="tags"><span class="tag">Prior art</span><span class="tag">Competitive brief</span></div>
+        <dl><dt>What I did</dt><dd>Studied Mystro, a US app that takes drivers offline on other apps once a trip is accepted (Lyft blocked it); Uber's phone-handling reminders and "Don't Type &amp; Drive" (June 2026); Grab's phone-sensor telematics; DiDi's hands-free voice accept. Found Shantanu Deshpande's viral May 2026 post on the same problem after a Rapido ride, with no public platform response.</dd>
+        <dt>What I learned</dt><dd>The building blocks exist. Nobody in India owns "your Captain's eyes stay on the road", and Uber is one step away from it.</dd>
+        <dt>Decision</dt><dd class="dec">Move fast, and differentiate on what fits Rapido's subscription model.</dd></dl>
+      </li>
+      <li class="stop" id="stop-8">
+        <span class="num" aria-hidden="true">8</span>
+        <h3>Synthesise the evidence</h3>
+        <div class="tags"><span class="tag">Research synthesis</span><span class="tag">Triangulation</span></div>
+        <dl><dt>What I did</dt><dd>Grouped the evidence into seven findings, each with a confidence level.</dd>
+        <dt>What I learned</dt><dd>One contradiction: drivers in a study wanted loud alerts while waiting. The answer is context-aware alerts, loud when stopped and silent when moving, not quieter alerts. The biggest gap: no Captain interviewed yet.</dd>
+        <dt>Decision</dt><dd class="dec">Make Captain interviews the first step of the plan.</dd></dl>
+      </li>
+      <li class="stop turn" id="stop-9">
+        <span class="num" aria-hidden="true">9</span>
+        <h3>Second field insight</h3>
+        <div class="tags"><span class="tag">Behavioural observation</span><span class="tag changed">Thinking changed</span></div>
+        <dl><dt>What I did</dt><dd>Went back over exactly how he tapped.</dd>
+        <dt>What I learned</dt><dd>He never read the requests. He tapped blind to stop the noise and clear his map. Two triggers, sound and a covered screen, so silence alone would fail. A blind tap could also accept a ride by mistake.</dd>
+        <dt>Decision</dt><dd class="dec">Remove both triggers, and make accepting a ride a long press.</dd></dl>
+      </li>
+      <li class="stop" id="stop-10">
+        <span class="num" aria-hidden="true">10</span>
+        <h3>Prioritise</h3>
+        <div class="tags"><span class="tag">ICE</span><span class="tag">RICE</span></div>
+        <dl><dt>What I did</dt><dd>Scored with ICE first (fast, no data), then RICE using Rapido's public scale of about 6.5 million daily rides.</dd>
+        <dt>What I learned</dt><dd>"Hold Rapido's own alerts while moving" scores highest (78) but leaves the cause untouched. Focus Ride scores 11.6 and fixes the cause.</dd>
+        <dt>Decision</dt><dd class="dec">Ship the quick win inside Focus Ride's first release. Scores inform the call; they don't make it.</dd></dl>
+      </li>
+      <li class="stop turn" id="stop-11">
+        <span class="num" aria-hidden="true">11</span>
+        <h3>Kill my own ideas</h3>
+        <div class="tags"><span class="tag">Assumption testing</span><span class="tag">Devil's advocate</span><span class="tag changed">Thinking changed</span></div>
+        <dl><dt>What I did</dt><dd>Stress-tested two earlier versions of my own solution.</dd>
+        <dt>What I learned</dt><dd>Version 1, automatic Do Not Disturb, fails: these alerts reportedly bypass silent mode, and the popup still covers the map. Version 2, a guaranteed next ride or pass credit, adds cost, gaming risk and a money promise. And it was unnecessary: mid-trip requests are ones he cannot take anyway.</dd>
+        <dt>Decision</dt><dd class="dec">Version 3: go offline at pickup, back online about 2 minutes before drop.</dd></dl>
+      </li>
+      <li class="stop" id="stop-12">
+        <span class="num" aria-hidden="true">12</span>
+        <h3>Define success</h3>
+        <div class="tags"><span class="tag">North star</span><span class="tag">Input metrics</span><span class="tag">Guardrails</span></div>
+        <dl><dt>What I did</dt><dd>Chose "Focus trip rate" as the north star, with guardrails that protect the Captain's income across all apps.</dd>
+        <dt>What I learned</dt><dd>Rapido only sees Rapido earnings, so a pilot could look healthy while Captains lose money elsewhere.</dd>
+        <dt>Decision</dt><dd class="dec">A paid panel of 300 Captains reports earnings across all apps every week.</dd></dl>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="solution">
+  <div class="wrap">
+    <div class="col">
+      <h2>The solution: Focus Ride</h2>
+      <p class="lead">Captains touch the phone only when the wheels stop.</p>
+    </div>
+    <div class="trip" role="list" aria-label="A Focus Ride trip, from pickup to drop">
+      <div class="leg go" role="listitem"><div class="bar"></div><span class="st"><i aria-hidden="true"></i>Stopped</span><h4>Pickup</h4><p>Go offline on other apps, one tap per app. Skipping is just as easy.</p></div>
+      <div class="leg mv" role="listitem"><div class="bar"></div><span class="st"><i aria-hidden="true"></i>Moving</span><h4>Driving</h4><p>No Rapido sound and nothing covers the map. Directions are spoken in the Captain's language.</p></div>
+      <div class="leg go" role="listitem"><div class="bar"></div><span class="st"><i aria-hidden="true"></i>Stopped</span><h4>About 2 minutes before drop</h4><p>A voice prompt says go back online. The next Rapido ride is read out and accepted by holding, never by a tap.</p></div>
+      <div class="leg go" role="listitem"><div class="bar"></div><span class="st"><i aria-hidden="true"></i>Stopped</span><h4>Drop</h4><p>The back-online card shows once more if needed. The rider can flag phone use in one tap.</p></div>
+    </div>
+    <div class="why">
+      <p><strong>Why a Captain agrees:</strong> a request that arrives mid-trip is one he cannot take anyway. The only requests worth catching come near drop, and apps already send their next-ride requests then. Focusing costs him almost nothing, and Rapido pays nothing.</p>
+    </div>
+  </div>
+</section>
+
+<section id="prototype">
+  <div class="wrap">
+    <div class="col">
+      <h2>Try the prototype</h2>
+      <p class="lead">Drive one trip as a Captain. First as things are today, then with Focus Ride, and compare the numbers.</p>
+    </div>
+    <div class="proto">
+      <div class="pphone">
+        <div class="pscr" id="pScr" aria-live="polite"></div>
+      </div>
+      <div class="pctl">
+        <fieldset class="ctl">
+          <legend>Mode</legend>
+          <div class="seg">
+            <input type="radio" name="pmode" id="mToday" value="today" checked><label for="mToday">Today</label>
+            <input type="radio" name="pmode" id="mFocus" value="focus"><label for="mFocus">With Focus Ride</label>
+          </div>
+        </fieldset>
+        <div class="btns">
+          <button type="button" class="btn line" id="pReset">Restart trip</button>
+        </div>
+        <dl class="stats">
+          <div><dt>Phone taps while moving</dt><dd id="sTaps">0</dd></div>
+          <div><dt>Metres driven looking at the phone</dt><dd id="sMetres">0</dd></div>
+          <div><dt>Rides accepted by mistake</dt><dd id="sWrong">0</dd></div>
+        </dl>
+        <p class="plog" id="pLog">Press "Start trip" on the phone to begin.</p>
+        <div class="compare" id="pCompare">
+          <h4 style="margin-bottom:8px">Your two trips</h4>
+          <div class="table-wrap"><table><thead><tr><th>Mode</th><th>Taps while moving</th><th>Metres blind</th><th>Mistaken accepts</th></tr></thead><tbody id="pCompareBody"></tbody></table></div>
+        </div>
+        <p class="method">The trip is sped up to about 30 seconds and simulated at an auto's 30 km/h. Each alert you clear or let ring counts as at least a 2-second glance. Requests appear only from apps you left online.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <div class="col">
+      <h2>Screens</h2>
+      <p class="lead">Low-fidelity wireframes of the Captain app, plus the rider's view. Fares shown are examples.</p>
+    </div>
+    <div class="screens">
+
+      <figure aria-label="Screen 1, pickup: the Focus Ride card asks the Captain to go offline on Uber and Ola, with an equally large skip button.">
+        <div class="phone" aria-hidden="true"><div class="scr">
+          <div class="map"><svg viewBox="0 0 220 470"><path d="M30 430 L30 300 L150 300 L150 120 L190 120" fill="none" stroke="#9A9890" stroke-width="5" stroke-linecap="round"/></svg></div>
+          <div class="sheet">
+            <h4>Focus Ride</h4>
+            <p>Go offline on Uber and Ola for this trip? We'll remind you to go back online before drop.</p>
+            <span class="wb y">Go offline on Uber</span>
+            <span class="wb y">Go offline on Ola</span>
+            <span class="wb">Skip this trip</span>
+            <span class="small"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 0 1 0 7"/></svg>Read aloud</span>
+          </div>
+        </div></div>
+        <figcaption><span class="state go"><i></i>Stopped: taps allowed</span><strong>1. Pickup.</strong> Shown only at speed zero, after the OTP.</figcaption>
+      </figure>
+
+      <figure aria-label="Screen 2, driving: a full map with a spoken turn instruction at the top and a small Focus on label. Nothing else appears.">
+        <div class="phone" aria-hidden="true"><div class="scr">
+          <div class="map"><svg viewBox="0 0 220 470"><path d="M110 470 L110 260 L40 260 L40 90" fill="none" stroke="#1B1B1B" stroke-width="6" stroke-linecap="round"/><circle cx="110" cy="400" r="9" fill="#F9C933" stroke="#1B1B1B" stroke-width="3"/></svg></div>
+          <div class="topbar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F9C933" stroke-width="2.5"><path d="M14 20V10H6M10 6 6 10l4 4"/></svg>Turn left in 200 m</div>
+          <span class="pill" style="top:62px">Focus on</span>
+        </div></div>
+        <figcaption><span class="state mv"><i></i>Moving: no taps</span><strong>2. Driving.</strong> Voice directions; no Rapido popup or sound.</figcaption>
+      </figure>
+
+      <figure aria-label="Screen 3, about two minutes before drop: the Almost at drop card asks the Captain to go back online on Uber and Ola.">
+        <div class="phone" aria-hidden="true"><div class="scr">
+          <div class="map"><svg viewBox="0 0 220 470"><path d="M110 470 L110 200 L170 200 L170 60" fill="none" stroke="#1B1B1B" stroke-width="6" stroke-linecap="round"/><circle cx="170" cy="60" r="10" fill="#1F7A45"/></svg></div>
+          <div class="sheet">
+            <h4>Almost at drop</h4>
+            <p>Go back online to catch your next ride.</p>
+            <span class="wb y">Go online on Uber</span>
+            <span class="wb y">Go online on Ola</span>
+            <span class="small">Appears only when the vehicle is stopped.</span>
+          </div>
+        </div></div>
+        <figcaption><span class="state go"><i></i>Stopped: taps allowed</span><strong>3. Back online.</strong> Voice prompt first, card at the next stop.</figcaption>
+      </figure>
+
+      <figure aria-label="Screen 4, next ride: a slim banner shows a ride 800 metres from drop, and a large hold to accept button with a progress ring. A single tap does nothing.">
+        <div class="phone" aria-hidden="true"><div class="scr">
+          <div class="map"><svg viewBox="0 0 220 470"><path d="M60 470 L60 280 L160 280 L160 120" fill="none" stroke="#1B1B1B" stroke-width="6" stroke-linecap="round"/></svg></div>
+          <div class="banner">Next ride: 800 m from drop<span>Rs 120 (example)</span></div>
+          <div class="hold"><b>Hold to<br>accept</b></div>
+          <div class="cap">A single tap does nothing.</div>
+        </div></div>
+        <figcaption><span class="state go"><i></i>Stopped: taps allowed</span><strong>4. Next ride.</strong> Read out; the banner never covers the map.</figcaption>
+      </figure>
+
+      <figure aria-label="Screen 5, drop: trip complete, collect the fare, and a card noting the Captain is still offline on Ola with a go online button.">
+        <div class="phone" aria-hidden="true"><div class="scr">
+          <div class="map"></div>
+          <div class="done"><h4>Trip complete</h4><p>Collect Rs 140 (example)</p></div>
+          <div class="card"><h4>Still offline on Ola</h4><span class="wb y">Go online on Ola</span></div>
+        </div></div>
+        <figcaption><span class="state go"><i></i>Stopped: taps allowed</span><strong>5. Drop.</strong> A last reminder, only if needed.</figcaption>
+      </figure>
+
+      <figure aria-label="Screen 6, rider app: the driver card shows a Focus Ride badge, and the rating screen offers a Captain used phone while driving tag.">
+        <div class="phone" aria-hidden="true"><div class="scr">
+          <div class="rider">
+            <div class="drv"><span class="av"></span><div><strong style="font-size:14px">Your Captain</strong><br><span style="font-size:12px;color:#4A4A4A">Auto, KA 01 XX</span></div></div>
+            <div class="badge">Focus Ride: your Captain is not taking other apps' requests on this trip.</div>
+            <div class="rate">
+              <strong style="font-size:14px">Rate your ride</strong>
+              <div class="stars">★★★★☆</div>
+              <div class="chips"><span class="chip">Smooth driving</span><span class="chip">On time</span><span class="chip on">Captain used phone while driving</span></div>
+            </div>
+          </div>
+        </div></div>
+        <figcaption><span class="state rd"><i></i>Rider app</span><strong>6. Rider.</strong> A badge during the trip, a one-tap flag after it.</figcaption>
+      </figure>
+
+    </div>
+  </div>
+</section>
+
+<section id="prd" class="prd">
+  <div class="wrap">
+    <div class="col">
+      <h2>PRD essentials</h2>
+      <p class="lead"><strong>Problem statement.</strong> Multi-app Captains on Rapido trips are pushed into blind phone taps while moving by requests from apps that think they are free. The rider bears the risk and has no way to report it.</p>
+    </div>
+
+    <h3>Why now</h3>
+    <ul class="clean col">
+      <li>About 6.5 million daily rides in March 2026 (<a href="https://hyring.com/company/rapido">Hyring, citing Mint</a>). Even a small share of distracted trips is millions of risky moments a month.</li>
+      <li>Two-wheeler users were 47.7% of India's road deaths in 2025 (<a href="https://www.autocarpro.in/news/road-accidents-in-india-rise-33-percent-to-504-lakh-in-2025-fatalities-increase-43-percent-to-185-lakh-136594">Autocar Pro on MoRTH data</a>), and bike taxis are Rapido's core.</li>
+      <li>Over 400,000 Captains took a road-safety pledge with MoRTH's Rahveer campaign (<a href="https://hyring.com/company/rapido">Hyring</a>). Focus Ride turns that pledge into product.</li>
+      <li>Uber's driver app has blocked typing while moving since June 2026 (<a href="https://www.businesstoday.in/india/story/booking-an-uber-cab-these-4-new-safety-features-could-make-your-next-ride-safer-540095-2026-06-30">Business Today</a>). Extending that to in-trip requests would let Uber own this story first.</li>
+    </ul>
+
+    <h3>Why Focus Ride: RICE</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Option</th><th>Reach (M trips/month)</th><th>Impact</th><th>Confidence</th><th>Effort (person-months)</th><th>RICE</th><th>Fixes the cause?</th></tr></thead>
+        <tbody>
+          <tr><td>Hold Rapido's own alerts while moving</td><td class="n">195</td><td class="n">0.5</td><td class="n">80%</td><td class="n">1</td><td class="n">78</td><td>No: other apps still ping</td></tr>
+          <tr class="pick"><td>Focus Ride</td><td class="n">58</td><td class="n">2</td><td class="n">40%</td><td class="n">4</td><td class="n">11.6</td><td>Yes</td></tr>
+          <tr><td>Auto Do Not Disturb only</td><td class="n">58</td><td class="n">1</td><td class="n">30%</td><td class="n">2</td><td class="n">8.7</td><td>Partly: popups still cover the map</td></tr>
+          <tr><td>Phone-sensor coaching</td><td class="n">195</td><td class="n">0.5</td><td class="n">50%</td><td class="n">8</td><td class="n">6.1</td><td>No: detects, does not prevent</td></tr>
+          <tr><td>Shared busy signal across apps</td><td class="n">58</td><td class="n">3</td><td class="n">20%</td><td class="n">12</td><td class="n">2.9</td><td>Yes, but needs Uber, Ola or a regulator</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">RICE = Reach × Impact × Confidence ÷ Effort. Reach assumes 30% of about 195 million monthly trips involve a multi-app Captain. All inputs are my estimates, to be replaced with Rapido data. The top quick win ships inside Focus Ride's first release.</p>
+
+    <h3>MVP scope</h3>
+    <div class="two">
+      <div class="box">
+        <h4>In scope (Android, autos first)</h4>
+        <ul class="clean">
+          <li><strong>P0:</strong> no Rapido sound or map-covering popup above 10 km/h; safety alerts exempt.</li>
+          <li><strong>P0:</strong> Focus Ride card at pickup, at speed zero only.</li>
+          <li><strong>P0:</strong> back-online prompt about 2 minutes before drop, when stopped.</li>
+          <li><strong>P0:</strong> voice-first navigation in the Captain's language.</li>
+          <li><strong>P0:</strong> long press to accept a ride; a single tap never accepts.</li>
+          <li><strong>P0:</strong> back-online card at drop.</li>
+          <li><strong>P1:</strong> Focus badge for riders and a one-tap rider flag that leads to coaching, never suspension.</li>
+          <li><strong>P2:</strong> a status-only "on trip / free" event for a future cross-app busy signal.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h4>Out of scope</h4>
+        <ul class="clean">
+          <li>Blocking, reading or muting other apps.</li>
+          <li>Requiring Captains to use only Rapido.</li>
+          <li>Penalties of any kind.</li>
+          <li>Bikes and cabs in version 1. Bikes need helmet audio; many cab drivers run a second phone Rapido cannot reach.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Success metrics and guardrails</h3>
+    <div class="ns">
+      <h4>North star: Focus trip rate</h4>
+      <p>The share of trips where the Captain chose Focus Ride and made no phone touch while moving. Pilot target: 40%.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Input metric</th><th>Pilot target</th></tr></thead>
+        <tbody>
+          <tr><td>Focus card acceptance at pickup</td><td>At least 50% of cards shown</td></tr>
+          <tr><td>Next ride accepted by hold</td><td>At least 35% of offers</td></tr>
+          <tr><td>In-motion phone handling per trip-km (phone motion sensors)</td><td>40% lower than control</td></tr>
+          <tr><td>Rider "phone use" flags per 1,000 trips</td><td>30% lower than control</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 style="margin-top:28px">Guardrails: stop or change the pilot if any breaks</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Guardrail</th><th>Why it matters</th><th>Stop if</th></tr></thead>
+        <tbody>
+          <tr><td>Captain earnings across all apps (paid panel of 300, weekly)</td><td>Rapido sees only Rapido earnings</td><td>Falls more than 3% vs control</td></tr>
+          <tr><td>Captain online hours on Rapido</td><td>Supply is Rapido's moat</td><td>Any drop vs control</td></tr>
+          <tr><td>Rides missed near drop</td><td>Going offline must not cost the next ride</td><td>More than 1 per Captain per day</td></tr>
+          <tr><td>Focus opt-out within 7 days</td><td>A feature Captains switch off is not working</td><td>Over 40%</td></tr>
+          <tr><td>Rider ETA and cancellations</td><td>Riders must not pay for this</td><td>Worse by more than 5%</td></tr>
+          <tr><td>Card neutrality</td><td>No pressure or guilt wording</td><td>Any dark pattern flagged in review</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Plan: learn before building</h3>
+    <ol class="clean col">
+      <li><strong>Weeks 1–2, discovery:</strong> 10 Captain interviews about past behaviour (Mom Test), 10 ride-alongs counting taps, and a review of dispatch logs.</li>
+      <li><strong>Week 3, concierge pilot:</strong> 50 auto Captains in one Bengaluru zone; city ops sends back-online reminders as WhatsApp voice notes.</li>
+      <li><strong>Weeks 4–9, build:</strong> P0 for Android.</li>
+      <li><strong>Weeks 10–13, randomised pilot:</strong> randomised by Captain, with a one-week novelty buffer.</li>
+      <li><strong>Month 4 onward:</strong> national autos, then bikes with helmet audio, then a shared busy signal starting with an open-network partner such as Namma Yatri.</li>
+    </ol>
+    <div class="rules" style="margin-top:28px">
+      <div class="rule ship"><h4>Ship</h4><p>Focus trip rate reaches 40% and every guardrail holds.</p></div>
+      <div class="rule it"><h4>Iterate</h4><p>Phone handling falls but earnings drop: move the prompt earlier.</p></div>
+      <div class="rule"><h4>Pivot</h4><p>Captains won't go offline: switch to voice-only next-ride offers.</p></div>
+      <div class="rule kill"><h4>Kill</h4><p>Earnings across apps fall more than 3%: drop the offline step, keep the silence and voice navigation.</p></div>
+    </div>
+
+    <div class="honest">
+      <h3 style="margin:0 0 10px">What I have not validated yet</h3>
+      <p>All evidence so far is rider-side. I have not yet interviewed a Captain, and the RICE inputs are my estimates. The first two weeks of the plan exist to fix exactly that.</p>
+    </div>
+  </div>
+</section>
+
+<section id="resume" class="resume">
+  <div class="wrap">
+    <h2>Resume</h2>
+    <p class="lead col">Dinesh Sundrani. M.S. Entrepreneurship, IIT Madras (CGPA 9/10, 2027). B.E. Electrical Engineering, Savitribai Phule Pune University (8.92/10, 2023). Aiming for a product manager role.</p>
+    <ol class="exp">
+      <li><div><strong>Product Strategy Intern, InsituMicron</strong> (Jan–Mar 2026). Interviewed scientists and lab managers in 10+ research labs, led a 6-intern team to turn the insights into feature, segment and pricing recommendations, and built market-sizing and ROI models for a deep-tech testing system.</div></li>
+      <li><div><strong>Founder's Office Intern, Exira</strong> (Nov 2024–Jan 2025). Researched 25+ MSME platforms to find 10+ feature gaps, designed workflows that improved onboarding efficiency by about 20%, and secured 5 MSME letters of intent for pilots.</div></li>
+      <li><div><strong>Cosign, Flipkart APM Case Challenge</strong> (2026). Designed a UPI-like approval layer that lets people approve an AI agent's risky actions before they happen, and built a 7-scenario clickable prototype.</div></li>
+      <li><div><strong>Hand Kinematics Measurement System, IIT Madras Brain Lab</strong> (2024–present, Prof. SKM Varadhan). Built firmware for a multi-sensor hand-motion glove and ran 20+ discovery interviews with physiotherapists and neurologists to define its segment, pricing and go-to-market.</div></li>
+      <li><div><strong>Placement Core, IIT Madras</strong> (2026–27), leading a 10-member team for 35+ students and 20+ recruiters. As Placement Coordinator (2025–26), onboarded 6+ new recruiters and contributed to an 18% rise in department placements.</div></li>
+    </ol>
+    <div class="btns">
+      <a class="btn solid" href="https://drive.google.com/file/d/1Mq4L6l6EkmQQOhnbOcXetcEZ7HgBL8z1/view?usp=sharing" target="_blank" rel="noopener">View resume (PDF)</a>
+      <a class="btn line" href="https://www.linkedin.com/in/dinesh-sundrani-1258551b4/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <p class="ask">If this resonates, I'd value 20 minutes of your feedback and a referral for a Product Manager role at Rapido.</p>
+  </div>
+</section>
+
+<section id="sources" class="sources">
+  <div class="wrap">
+    <h2>Sources</h2>
+    <ol>
+      <li><a href="https://www.uber.com/in/hi/drive/basics/back-to-back-trips">Uber: back-to-back trips</a></li>
+      <li><a href="https://www.uber.com/info/get-trips-without-waiting">Uber: receiving ride requests during a trip</a></li>
+      <li><a href="https://medium.com/design-bootcamp/your-uber-driver-isnt-distracted-the-app-is-distracting-him-7fe3e5170cbb">Rishi Sharma, Medium: "Your Uber driver isn't distracted, the app is distracting him"</a></li>
+      <li><a href="https://www.moneycontrol.com/news/trends/founder-shantanu-deshpande-shares-advice-for-rapido-don-t-give-the-riders-a-new-ride-13907669.html">Moneycontrol: Shantanu Deshpande's advice for Rapido and Uber</a></li>
+      <li><a href="https://www.iihs.org/news/detail/smartphone-apps-drive-gig-workers-parents-to-distraction">IIHS: smartphone apps drive gig workers to distraction</a></li>
+      <li><a href="https://www.deccanherald.com/india/deaths-due-to-use-of-mobile-phones-and-wrong-side-driving-is-on-the-rise-on-the-nh-study-3175467">Deccan Herald: phone-use deaths on national highways (IIT Delhi study)</a></li>
+      <li><a href="https://apps.apple.com/us/app/mystro-driver/id1524407919">Mystro Driver on the App Store</a></li>
+      <li><a href="https://therideshareguy.com/lyft-blocks-mystro/">The Rideshare Guy: Lyft blocks Mystro</a></li>
+      <li><a href="https://engineering.grab.com/telematics-at-grab">Grab Engineering: telematics at Grab</a></li>
+      <li><a href="https://www.businesstoday.in/india/story/booking-an-uber-cab-these-4-new-safety-features-could-make-your-next-ride-safer-540095-2026-06-30">Business Today: Uber's new India safety features, including Don't Type &amp; Drive</a></li>
+      <li><a href="https://hyring.com/company/rapido">Hyring: Rapido company profile (ride volume, Rahveer pledge)</a></li>
+      <li><a href="https://www.autocarpro.in/news/road-accidents-in-india-rise-33-percent-to-504-lakh-in-2025-fatalities-increase-43-percent-to-185-lakh-136594">Autocar Pro: Road Accidents in India 2025 (MoRTH)</a></li>
+      <li><a href="https://inc42.com/buzz/maharashtra-mulls-curbs-on-bike-taxi-drivers-working-across-multiple-apps/">Inc42: Maharashtra mulls curbs on multi-app bike-taxi riders</a></li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Independent product proposal by Dinesh Sundrani. Not affiliated with or endorsed by Rapido. Public figures are linked to their sources; RICE inputs are my own estimates.</p>
+    <p>Last updated 21 Dec 2026.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ---------- What one glance costs ---------- */
+  var ROAD_M = 60, calc = {speed:30, sec:2};
+  var zone = $('gZone'), veh = $('gVeh'), eyes = $('gEyes');
+  function fmtM(m){ return m >= 1000 ? (m/1000).toFixed(1) + ' km' : Math.round(m) + ' m'; }
+  function updateCalc(){
+    calc.speed = +document.querySelector('input[name="veh"]:checked').value;
+    calc.sec = +$('gSec').value;
+    var alerts = +$('gAlerts').value, trips = +$('gTrips').value;
+    $('gSecOut').textContent = calc.sec + ' s';
+    $('gAlertsOut').textContent = alerts;
+    $('gTripsOut').textContent = trips;
+    var per = calc.speed / 3.6 * calc.sec;
+    $('rGlance').textContent = fmtM(per);
+    $('rTrip').textContent = fmtM(per * alerts);
+    $('rDay').textContent = fmtM(per * alerts * trips);
+    var start = 20, w = Math.min(per / ROAD_M * 100, 100 - start);
+    zone.style.left = start + '%';
+    zone.style.width = w + '%';
+    $('gZoneLbl').textContent = 'Eyes on phone: ' + Math.round(per) + ' m';
+    $('gRoadImg').setAttribute('aria-label', 'At ' + calc.speed + ' km/h, a ' + calc.sec + '-second glance covers ' + Math.round(per) + ' metres, shown in red on a 60-metre stretch of road.');
+    if (reduce.matches) staticVeh();
+  }
+  function placeVeh(pct){ veh.style.left = 'calc(' + pct + '% - 23px)'; }
+  function staticVeh(){
+    placeVeh(parseFloat(zone.style.left) + parseFloat(zone.style.width) / 2);
+    eyes.classList.add('on');
+    eyes.textContent = 'Red zone: distance driven while looking at the phone';
+  }
+  var t0 = null;
+  function vehLoop(ts){
+    if (reduce.matches) { staticVeh(); return; }
+    if (t0 === null) t0 = ts;
+    var span = ROAD_M + 8;
+    var pos = ((ts - t0) / 1000 * calc.speed / 3.6) % span - 4;
+    var p = pos / ROAD_M * 100;
+    placeVeh(p);
+    var zl = parseFloat(zone.style.left), zw = parseFloat(zone.style.width);
+    var on = p >= zl && p <= zl + zw;
+    if (on !== eyes.classList.contains('on')) {
+      eyes.classList.toggle('on', on);
+      eyes.textContent = on ? 'Eyes on the phone' : 'Eyes on the road';
+    }
+    requestAnimationFrame(vehLoop);
+  }
+  $('calcForm').addEventListener('input', updateCalc);
+  updateCalc();
+  requestAnimationFrame(vehLoop);
+  reduce.addEventListener && reduce.addEventListener('change', function(){
+    if (!reduce.matches) { t0 = null; requestAnimationFrame(vehLoop); } else staticVeh();
+  });
+
+  /* ---------- Prototype ---------- */
+  var scr = $('pScr');
+  var MPS = 30 / 3.6, DRIVE_MS = 28000, POP_LIFE = 8000, APPS = ['Uber', 'Ola'];
+  var P, results = {};
+
+  function modeNow(){ return document.querySelector('input[name="pmode"]:checked').value; }
+  function fresh(){
+    return {mode: modeNow(), phase:'pickup', progress:0, offline:{Uber:false, Ola:false},
+      taps:0, metres:0, wrong:0, popup:null, popCount:0, nextPop:0, lastTs:null,
+      signalDone:false, quiet:false, holdStart:null, holdDone:false};
+  }
+  function log(msg){ $('pLog').textContent = msg; }
+  function stats(){
+    $('sTaps').textContent = P.taps;
+    $('sMetres').textContent = Math.round(P.metres);
+    $('sWrong').textContent = P.wrong;
+  }
+  function mapHtml(){
+    return '<div class="map"></div><div class="proute"></div><div class="pflag"></div>' +
+      '<div class="pdot" id="pDot" style="top:' + dotTop() + '%"></div>';
+  }
+  function dotTop(){ return 86 - P.progress * 72; }
+  function bar(title, sub){ return '<div class="pbar"><span>' + title + '</span><small>' + sub + '</small></div>'; }
+  function stateTag(moving){ return '<span class="pstate ' + (moving ? 'mv' : 'go') + '">' + (moving ? 'Moving: no taps' : 'Stopped: taps allowed') + '</span>'; }
+  function anyOffline(){ return P.offline.Uber || P.offline.Ola; }
+
+  function render(){
+    var hadFocus = scr.contains(document.activeElement);
+    var h = mapHtml();
+    if (P.phase === 'pickup') {
+      h += bar('At pickup', '0 km/h') + stateTag(false);
+      if (P.mode === 'today') {
+        h += '<div class="psheet"><h4>Rider on board</h4><p>OTP verified. Start the trip when you are ready.</p>' +
+             '<button class="pb k" data-act="start">Start trip</button></div>';
+      } else {
+        h += '<div class="psheet"><h4>Focus Ride</h4><p>Go offline on Uber and Ola for this trip? We\u2019ll remind you to go back online before drop.</p>' +
+          APPS.map(function(a){ return '<button class="pb y" data-act="off-' + a + '" aria-pressed="' + P.offline[a] + '">' + (P.offline[a] ? 'Offline on ' + a : 'Go offline on ' + a) + '</button>'; }).join('') +
+          '<div class="prow"><button class="pb" data-act="skip">Skip this trip</button><button class="pb k" data-act="start">Start trip</button></div></div>';
+      }
+    } else if (P.phase === 'drive') {
+      h += bar('Turn left in 200 m', '30 km/h') + stateTag(true);
+      if (P.mode === 'focus') h += '<span class="pchip">Focus on</span>';
+      if (P.popup) {
+        h += '<div class="ppop" role="alertdialog" aria-label="' + P.popup.app + ' ride request"><span class="app">' + P.popup.app + ' request</span>' +
+          '<span class="beep">Beep beep beep</span><p>New ride, pickup 1.2 km away. Accept within 8 seconds.</p>' +
+          '<div class="ptimer"><i id="pTimer"></i></div>' +
+          '<div class="prow"><button class="pb" data-act="decline">Decline</button><button class="pb y" data-act="accept">Accept</button></div></div>';
+      }
+    } else if (P.phase === 'signal') {
+      h += bar('Stopped at a signal', '0 km/h') + stateTag(false) +
+        '<div class="pban">Next Rapido ride: 800 m from drop<span>Rs 120 (example)</span></div>' +
+        '<div class="psheet"><h4>Almost at drop</h4>';
+      var off = APPS.filter(function(a){ return P.offline[a]; });
+      if (off.length) {
+        h += '<p>Go back online to catch your next ride.</p><div class="prow">' +
+          off.map(function(a){ return '<button class="pb y" data-act="on-' + a + '">Go online on ' + a + '</button>'; }).join('') + '</div>';
+      }
+      h += '<button class="phold" id="pHold" type="button" aria-label="Hold for one second to accept the next Rapido ride"' + (P.holdDone ? ' disabled' : '') + '><b>' + (P.holdDone ? 'Accepted' : 'Hold to<br>accept') + '</b></button>' +
+        '<p class="phint" id="pHint">' + (P.holdDone ? 'Next ride accepted while stopped.' : 'A single tap does nothing.') + '</p>' +
+        '<button class="pb k" data-act="continue">Continue to drop</button></div>';
+    } else if (P.phase === 'drop') {
+      h += bar('Drop: trip complete', '0 km/h') + stateTag(false) +
+        '<div class="psheet"><h4>Trip complete</h4><p>Collect Rs 140 (example).</p>' +
+        '<p><strong>' + P.taps + '</strong> taps while moving, <strong>' + Math.round(P.metres) + ' m</strong> driven looking at the phone, <strong>' + P.wrong + '</strong> rides accepted by mistake.</p>';
+      var still = APPS.filter(function(a){ return P.offline[a]; });
+      h += still.map(function(a){ return '<button class="pb y" data-act="on-' + a + '">Still offline on ' + a + ': go online</button>'; }).join('');
+      h += '<button class="pb k" data-act="other">Try ' + (P.mode === 'today' ? 'with Focus Ride' : 'today\u2019s app') + '</button></div>';
+    }
+    scr.innerHTML = h;
+    if (hadFocus) { var b = scr.querySelector('button:not([disabled])'); if (b) b.focus(); }
+    bindHold();
+  }
+
+  function closePopup(tapped, accepted){
+    var now = performance.now();
+    var secs = (now - P.popup.t0) / 1000;
+    P.metres += Math.max(2, Math.min(secs, POP_LIFE / 1000)) * MPS;
+    if (tapped) P.taps++;
+    if (accepted) { P.wrong++; log('You accepted a ' + P.popup.app + ' ride while carrying a Rapido rider. That is a cancellation waiting to happen.'); }
+    else if (tapped) log('Cleared. That glance took your eyes off the road while moving.');
+    else log('The alert rang out. You still looked at it.');
+    P.popup = null;
+    P.nextPop = now + 3500;
+    stats();
+    render();
+  }
+
+  function finish(){
+    results[P.mode] = {taps:P.taps, metres:Math.round(P.metres), wrong:P.wrong};
+    var rows = '';
+    if (results.today) rows += '<tr><td>Today</td><td>' + results.today.taps + '</td><td>' + results.today.metres + ' m</td><td>' + results.today.wrong + '</td></tr>';
+    if (results.focus) rows += '<tr><td>With Focus Ride</td><td>' + results.focus.taps + '</td><td>' + results.focus.metres + ' m</td><td>' + results.focus.wrong + '</td></tr>';
+    $('pCompareBody').innerHTML = rows;
+    $('pCompare').classList.add('show');
+    log(P.mode === 'today'
+      ? 'Trip done. Now switch to "With Focus Ride" and drive the same trip.'
+      : (anyOffline() ? 'Trip done. You are still offline on one app; go back online from the drop screen.' : 'Trip done with Focus Ride. Compare the two trips below.'));
+  }
+
+  function tick(ts){
+    if (P.lastTs === null) P.lastTs = ts;
+    var dt = Math.min(ts - P.lastTs, 100);
+    P.lastTs = ts;
+    if (P.phase === 'drive') {
+      P.progress = Math.min(1, P.progress + dt / DRIVE_MS);
+      var dot = $('pDot');
+      if (dot) dot.style.top = dotTop() + '%';
+      var pinging = APPS.filter(function(a){ return !P.offline[a]; });
+      if (!P.popup && !P.quiet && pinging.length && ts >= P.nextPop && P.progress < 0.95) {
+        P.popup = {app: pinging[P.popCount++ % pinging.length], t0: ts};
+        log(P.popup.app + ' thinks you are free and sends a request. The phone beeps and the card covers your map.');
+        render();
+      }
+      if (P.popup) {
+        var age = ts - P.popup.t0, tb = $('pTimer');
+        if (tb) tb.style.width = Math.max(0, 100 - age / POP_LIFE * 100) + '%';
+        if (age >= POP_LIFE) closePopup(false, false);
+      }
+      if (P.mode === 'focus' && !P.signalDone && P.progress >= 0.78) {
+        if (P.popup) closePopup(false, false);
+        P.phase = 'signal';
+        log('You stopped at a signal about 2 minutes before drop. Now it is safe to touch the phone.');
+        render();
+      } else if (P.progress >= 1) {
+        if (P.popup) closePopup(false, false);
+        P.phase = 'drop';
+        render();
+        finish();
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  scr.addEventListener('click', function(e){
+    var b = e.target.closest('[data-act]');
+    if (!b) return;
+    var act = b.getAttribute('data-act');
+    if (act === 'start') {
+      P.phase = 'drive';
+      P.nextPop = performance.now() + 2500;
+      log(P.mode === 'focus'
+        ? (anyOffline() ? 'Driving. Apps you switched off cannot reach you.' : 'Driving. You skipped Focus Ride, so Uber and Ola can still ping you.')
+        : 'Driving at 30 km/h with Uber and Ola still online.');
+      render();
+    } else if (act.indexOf('off-') === 0) {
+      var a = act.slice(4); P.offline[a] = !P.offline[a]; render();
+    } else if (act === 'skip') {
+      P.offline = {Uber:false, Ola:false}; P.phase = 'drive'; P.nextPop = performance.now() + 2500;
+      log('You skipped Focus Ride. Uber and Ola can still ping you while you drive.'); render();
+    } else if (act === 'decline' && P.popup) { closePopup(true, false); }
+    else if (act === 'accept' && P.popup) { closePopup(true, true); }
+    else if (act.indexOf('on-') === 0) {
+      P.offline[act.slice(3)] = false; render();
+    } else if (act === 'continue') {
+      P.signalDone = true; P.quiet = true; P.phase = 'drive';
+      log('Back on the road. New requests wait until drop, so nothing interrupts the last stretch.'); render();
+    } else if (act === 'other') {
+      (P.mode === 'today' ? $('mFocus') : $('mToday')).checked = true; reset();
+    }
+  });
+
+  function bindHold(){
+    var h = $('pHold');
+    if (!h || P.holdDone) return;
+    var raf = null;
+    function step(){
+      if (P.holdStart === null) return;
+      var pct = Math.min(100, (performance.now() - P.holdStart) / 10);
+      h.style.setProperty('--p', pct);
+      if (pct >= 100) { P.holdDone = true; P.holdStart = null; log('Next ride accepted with a deliberate hold, while stopped.'); render(); return; }
+      raf = requestAnimationFrame(step);
+    }
+    function down(e){ if (P.holdStart !== null) return; e.preventDefault(); P.holdStart = performance.now(); raf = requestAnimationFrame(step); }
+    function up(){
+      if (P.holdStart === null) return;
+      P.holdStart = null; cancelAnimationFrame(raf); h.style.setProperty('--p', 0);
+      var hint = $('pHint'); if (hint) hint.textContent = 'Keep holding for one second. A tap never accepts.';
+    }
+    h.addEventListener('pointerdown', down);
+    h.addEventListener('pointerup', up);
+    h.addEventListener('pointerleave', up);
+    h.addEventListener('pointercancel', up);
+    h.addEventListener('keydown', function(e){ if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) down(e); });
+    h.addEventListener('keyup', function(e){ if (e.key === ' ' || e.key === 'Enter') up(); });
+    h.addEventListener('click', function(e){ e.preventDefault(); });
+  }
+
+  function reset(){
+    P = fresh(); stats(); render();
+    log(P.mode === 'today' ? 'Today\u2019s app: press "Start trip" on the phone.' : 'Focus Ride: choose which apps to switch off, then start the trip.');
+  }
+  document.querySelectorAll('input[name="pmode"]').forEach(function(r){ r.addEventListener('change', reset); });
+  $('pReset').addEventListener('click', reset);
+  reset();
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
