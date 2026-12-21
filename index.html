@@ -531,7 +531,7 @@ footer p{margin:0 0 4px;max-width:820px}
           <h4 style="margin-bottom:8px">Your two trips</h4>
           <div class="table-wrap"><table><thead><tr><th>Mode</th><th>Taps while moving</th><th>Metres blind</th><th>Mistaken accepts</th></tr></thead><tbody id="pCompareBody"></tbody></table></div>
         </div>
-        <p class="method">The trip is sped up to about 30 seconds and simulated at an auto's 30 km/h. Each alert you clear or let ring counts as at least a 2-second glance. Requests appear only from apps you left online, and each one rings until you clear it or it times out, like the real alert. The ring is a stand-in, not the apps' own sound.</p>
+        <p class="method">The trip is sped up to about 15 seconds and simulated at an auto's 30 km/h. Each alert you clear or let ring counts as at least a 2-second glance. Requests appear only from apps you left online, and each one rings until you clear it or it times out, like the real alert. The ring is a stand-in, not the apps' own sound.</p>
       </div>
     </div>
   </div>
@@ -836,7 +836,7 @@ footer p{margin:0 0 4px;max-width:820px}
 
   /* ---------- Prototype ---------- */
   var scr = $('pScr');
-  var MPS = 30 / 3.6, DRIVE_MS = 28000, POP_LIFE = 8000, APPS = ['Uber', 'Ola'];
+  var MPS = 30 / 3.6, DRIVE_MS = 14000, POP_LIFE = 5000, APPS = ['Uber', 'Ola'];
   var P, results = {};
 
   function modeNow(){ return document.querySelector('input[name="pmode"]:checked').value; }
@@ -917,7 +917,7 @@ footer p{margin:0 0 4px;max-width:820px}
     else log('The alert rang out. You still looked at it.');
     stopRing();
     P.popup = null;
-    P.nextPop = now + 3500;
+    P.nextPop = now + 1800;
     stats();
     render();
   }
@@ -976,7 +976,7 @@ footer p{margin:0 0 4px;max-width:820px}
     audio();
     if (act === 'start') {
       P.phase = 'drive';
-      P.nextPop = performance.now() + 2500;
+      P.nextPop = performance.now() + 1200;
       log(P.mode === 'focus'
         ? (anyOffline() ? 'Driving. Apps you switched off cannot reach you.' : 'Driving. You skipped Focus Ride, so Uber and Ola can still ping you.')
         : 'Driving at 30 km/h with Uber and Ola still online.');
@@ -984,7 +984,7 @@ footer p{margin:0 0 4px;max-width:820px}
     } else if (act.indexOf('off-') === 0) {
       var a = act.slice(4); P.offline[a] = !P.offline[a]; render();
     } else if (act === 'skip') {
-      P.offline = {Uber:false, Ola:false}; P.phase = 'drive'; P.nextPop = performance.now() + 2500;
+      P.offline = {Uber:false, Ola:false}; P.phase = 'drive'; P.nextPop = performance.now() + 1200;
       log('You skipped Focus Ride. Uber and Ola can still ping you while you drive.'); render();
     } else if (act === 'decline' && P.popup) { closePopup(true, false); }
     else if (act === 'accept' && P.popup) { closePopup(true, true); }
