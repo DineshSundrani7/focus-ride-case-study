@@ -2,9 +2,9 @@
 
 An independent product-management case study by **Dinesh Sundrani** (M.S. Entrepreneurship, IIT Madras).
 
-On 20 Dec 2026 my Rapido Captain kept tapping away Uber and Ola ride requests while driving. This site shows how I took that moment through 12 stops of product thinking to **Focus Ride**, a fix Rapido can ship on its own.
+On 20 Dec 2026, on a Rapido bike taxi, my Captain kept tapping away Uber and Ola ride requests while riding. Focus Ride is built for bike taxis first: the phone sits on the handlebar, so every tap is a hand off the bars at speed. This site shows how I took that moment through 12 stops of product thinking to **Focus Ride**, a fix Rapido can ship on its own.
 
-**Live site:** _add your Vercel link here_
+**Live site:** https://focus-ride-case-study.vercel.app
 **Resume:** [View on Google Drive](https://drive.google.com/file/d/1Mq4L6l6EkmQQOhnbOcXetcEZ7HgBL8z1/view?usp=sharing)
 **LinkedIn:** [dinesh-sundrani](https://www.linkedin.com/in/dinesh-sundrani-1258551b4/)
 
